@@ -1,4 +1,4 @@
-# Marcador de pickleball para Apple Watch
+# Cero Cero Dos: marcador de pickleball para Apple Watch
 
 Contador de puntos en español, solo para el reloj. Tocas el equipo que ha ganado la jugada y la app calcula el punto, el segundo saque o el cambio de saque.
 
@@ -24,16 +24,15 @@ En un repositorio privado, los minutos de macOS gastan cuota más rápido que lo
 
 ## 2. Primera sesión con el Mac
 
-1. Cambia `ID_APP` en `project.yml` por un identificador tuyo.
-2. En la carpeta del proyecto, ejecuta `brew install xcodegen` y `xcodegen generate`.
-3. Abre `MarcadorPickle.xcodeproj`, elige tu equipo en **Signing & Capabilities** de los dos targets y el esquema **Reloj**.
-4. Pruébalo en el simulador y después en tu reloj.
+1. En la carpeta del proyecto, ejecuta `brew install xcodegen` y `xcodegen generate`.
+2. Abre `MarcadorPickle.xcodeproj`, elige tu equipo en **Signing & Capabilities** de los dos targets y el esquema **Reloj**.
+3. Pruébalo en el simulador y después en tu reloj.
 
-Haz esta sesión antes de usar TestFlight: al instalar la app, Xcode registra tu reloj en la cuenta, y la firma automática lo necesita.
+No hace falta esta sesión para usar TestFlight.
 
 ## 3. TestFlight
 
-1. Crea la ficha de la app en App Store Connect, con plataforma iOS y el identificador de `ID_APP`.
+1. La ficha de la app ya está creada en App Store Connect, con el identificador de `ID_APP`.
 2. Crea una clave de API de equipo con rol Admin en **Usuarios y acceso > Integraciones**.
 3. Guarda estos secretos en GitHub, en **Settings > Secrets and variables > Actions**:
 

@@ -10,8 +10,8 @@ options:
 
 settings:
   base:
-    # CAMBIA ESTO antes de registrar la app: debe ser único y tuyo.
-    ID_APP: com.ejemplo.marcadorpickle
+    # Registrado en Apple: no se puede cambiar.
+    ID_APP: com.pablo.cerocerodos
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
@@ -31,7 +31,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(ID_APP)
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Marcador
+        INFOPLIST_KEY_CFBundleDisplayName: "0-0-2"
     dependencies:
       - target: Reloj
         embed: true
@@ -52,7 +52,7 @@ targets:
     info:
       path: Generado/Info.plist
       properties:
-        CFBundleDisplayName: Marcador
+        CFBundleDisplayName: "0-0-2"
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         WKApplication: true

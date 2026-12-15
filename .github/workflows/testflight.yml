@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   subir:
-    runs-on: macos-26
+    runs-on: macos-26-intel # los Mac con chip Apple suelen tener más cola
     timeout-minutes: 40
     env:
       EQUIPO: ${{ secrets.APPLE_TEAM_ID }}
@@ -39,19 +39,26 @@ jobs:
           </plist>
           FIN
 
-      - name: Compilar y firmar
+      # Se compila sin firmar: la firma de desarrollo exigiría tener el reloj
+      # registrado en la cuenta. La definitiva la pone Apple al subir.
+      - name: Compilar
         run: >
           xcodebuild archive
           -project MarcadorPickle.xcodeproj
           -scheme MarcadorPickle
           -destination 'generic/platform=iOS'
           -archivePath "$RUNNER_TEMP/Marcador.xcarchive"
-          -allowProvisioningUpdates
-          -authenticationKeyPath "$RUNNER_TEMP/clave.p8"
-          -authenticationKeyID "$ID_CLAVE"
-          -authenticationKeyIssuerID "$ID_EMISOR"
           DEVELOPMENT_TEAM="$EQUIPO"
           CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+          CODE_SIGNING_ALLOWED=NO
+
+      # Firma provisional, para que el permiso de Salud viaje con la app.
+      - name: Anotar los permisos
+        run: |
+          APP="$RUNNER_TEMP/Marcador.xcarchive/Products/Applications/MarcadorPickle.app"
+          codesign --force --sign - --entitlements Generado/Reloj.entitlements "$APP/Watch/Reloj.app"
+          codesign --force --sign - "$APP"
+          codesign -d --entitlements - "$APP/Watch/Reloj.app" | grep healthkit
 
       - name: Subir a TestFlight
         run: >
