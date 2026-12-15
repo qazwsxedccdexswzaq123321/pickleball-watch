@@ -20,7 +20,7 @@ jobs:
   reloj:
     name: Compilar la app
     needs: reglas # si fallan las reglas, no gasta minutos de Mac
-    runs-on: macos-26
+    runs-on: macos-26-intel # los Mac con chip Apple suelen tener más cola
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
