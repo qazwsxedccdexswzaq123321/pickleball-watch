@@ -15,6 +15,9 @@ struct MarcadorView: View {
             barraCentral
             ZonaEquipo(equipo: .nosotros, estado: estado)
         }
+        // Aprovecha la pantalla hasta abajo: cuanto más grande, más fácil acertar.
+        .padding(.bottom, 8)
+        .ignoresSafeArea(edges: .bottom)
         .sheet(isPresented: $muestraOpciones) { OpcionesView() }
     }
 
@@ -66,42 +69,62 @@ private struct ZonaEquipo: View {
         return "\(numero), \(estado.ladoDeSaque.nombre)"
     }
 
+    /// Un círculo por cada juego necesario para ganar, relleno si ya es suyo.
+    private var juegosGanados: some View {
+        HStack(spacing: 3) {
+            ForEach(0..<estado.configuracion.juegosParaGanar, id: \.self) { numero in
+                Image(systemName: numero < estado.juegosGanados[equipo] ? "circle.fill" : "circle")
+            }
+        }
+        .font(.system(size: 9))
+    }
+
+    private var descripcion: String {
+        var partes = ["\(equipo.nombre), \(estado.puntos[equipo]) puntos"]
+        if saca { partes.append(detalleDeSaque) }
+        if estado.configuracion.juegos > 1 {
+            partes.append("juegos ganados: \(estado.juegosGanados[equipo])")
+        }
+        return partes.joined(separator: ", ")
+    }
+
     var body: some View {
         Button { modelo.anotar(ganaJugada: equipo) } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(equipo.nombre).font(.headline)
+                    HStack(spacing: 6) {
+                        Text(equipo.nombre).font(.headline)
+                        if estado.configuracion.juegos > 1 { juegosGanados }
+                    }
                     if saca {
                         Text(detalleDeSaque)
                             .font(.caption2)
                             .foregroundStyle(.yellow)
                     }
-                    if estado.configuracion.juegos > 1 {
-                        Text("Juegos: \(estado.juegosGanados[equipo])").font(.caption2)
-                    }
                 }
+                .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 Spacer(minLength: 4)
                 Text("\(estado.puntos[equipo])")
-                    .font(.system(size: 48, weight: .bold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 60, weight: .bold, design: .rounded).monospacedDigit())
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
             }
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(
-                color.opacity(pantallaAtenuada ? 0.12 : 0.3),
-                in: RoundedRectangle(cornerRadius: 14)
+                color.opacity(pantallaAtenuada ? 0.15 : 0.5),
+                in: RoundedRectangle(cornerRadius: 22)
             )
             .overlay {
                 if saca {
-                    RoundedRectangle(cornerRadius: 14).strokeBorder(.yellow, lineWidth: 2)
+                    RoundedRectangle(cornerRadius: 22).strokeBorder(.yellow, lineWidth: 2)
                 }
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("\(equipo.nombre), \(estado.puntos[equipo]) puntos\(saca ? ", \(detalleDeSaque)" : "")")
+        .accessibilityLabel(descripcion)
         .accessibilityHint("Anota que han ganado la jugada")
     }
 }
