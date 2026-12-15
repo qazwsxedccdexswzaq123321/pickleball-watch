@@ -2,7 +2,7 @@
 
 Contador de puntos en español, solo para el reloj. Tocas el equipo que ha ganado la jugada y la app calcula el punto, el segundo saque o el cambio de saque.
 
-Estado: código escrito en Windows y **pendiente de la primera compilación**.
+Estado: las pruebas de las reglas pasan y la app compila para el simulador. **Pendiente de probar en un reloj** y de la primera subida a TestFlight.
 
 ## Cómo está organizado
 
