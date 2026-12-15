@@ -1,0 +1,55 @@
+name: Capturas
+
+# Fotografía las pantallas en el simulador y las deja en la rama "capturas".
+on:
+  push:
+    branches: [main]
+    paths: ["Reloj/**", "Scripts/**", ".github/workflows/capturas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # para publicar las imágenes en su rama
+
+concurrency:
+  group: capturas
+  cancel-in-progress: true
+
+jobs:
+  capturas:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+
+      - name: Compilar la app
+        run: >
+          xcodebuild build -quiet
+          -project MarcadorPickle.xcodeproj
+          -scheme Reloj
+          -destination 'generic/platform=watchOS Simulator'
+          -derivedDataPath build
+          CODE_SIGNING_ALLOWED=NO
+
+      - name: Hacer las capturas
+        run: Scripts/capturas.sh build/Build/Products/Debug-watchsimulator/Reloj.app capturas
+
+      - name: Publicarlas en la rama capturas
+        run: |
+          cd capturas
+          git init -q -b capturas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Capturas de ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" capturas
+
+      - name: Comprobar el envoltorio de iPhone
+        run: |
+          xcodebuild build -quiet \
+            -project MarcadorPickle.xcodeproj \
+            -scheme MarcadorPickle \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+          test -d build/Build/Products/Debug-iphonesimulator/MarcadorPickle.app/Watch/Reloj.app

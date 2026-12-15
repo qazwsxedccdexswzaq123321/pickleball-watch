@@ -12,6 +12,10 @@ final class Entrenamiento {
     private var debeEstarActivo = false
 
     func empezar() async {
+        #if DEBUG
+        // Las capturas automáticas no pueden responder al permiso de Salud.
+        if ProcessInfo.processInfo.environment["SIN_SALUD"] != nil { return }
+        #endif
         guard HKHealthStore.isHealthDataAvailable(), !debeEstarActivo else { return }
         debeEstarActivo = true
 
