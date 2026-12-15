@@ -1,0 +1,11 @@
+*.xcodeproj
+Generado/
+.build/
+build/
+DerivedData/
+.DS_Store
+
+# Claves: nunca deben subirse
+*.p8
+*.p12
+*.mobileprovision

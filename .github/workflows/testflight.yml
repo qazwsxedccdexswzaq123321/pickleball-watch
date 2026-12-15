@@ -1,0 +1,69 @@
+name: Subir a TestFlight
+
+# Solo se lanza a mano, desde la pestaña Actions de GitHub.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  subir:
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      EQUIPO: ${{ secrets.APPLE_TEAM_ID }}
+      ID_CLAVE: ${{ secrets.ASC_KEY_ID }}
+      ID_EMISOR: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path Core
+      - run: brew install xcodegen
+      - run: xcodegen generate
+
+      - name: Preparar la clave de Apple
+        env:
+          CLAVE: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          printf '%s\n' "$CLAVE" > "$RUNNER_TEMP/clave.p8"
+          cat > "$RUNNER_TEMP/exportar.plist" <<FIN
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$EQUIPO</string>
+          </dict>
+          </plist>
+          FIN
+
+      - name: Compilar y firmar
+        run: >
+          xcodebuild archive
+          -project MarcadorPickle.xcodeproj
+          -scheme MarcadorPickle
+          -destination 'generic/platform=iOS'
+          -archivePath "$RUNNER_TEMP/Marcador.xcarchive"
+          -allowProvisioningUpdates
+          -authenticationKeyPath "$RUNNER_TEMP/clave.p8"
+          -authenticationKeyID "$ID_CLAVE"
+          -authenticationKeyIssuerID "$ID_EMISOR"
+          DEVELOPMENT_TEAM="$EQUIPO"
+          CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER"
+
+      - name: Subir a TestFlight
+        run: >
+          xcodebuild -exportArchive
+          -archivePath "$RUNNER_TEMP/Marcador.xcarchive"
+          -exportPath "$RUNNER_TEMP/salida"
+          -exportOptionsPlist "$RUNNER_TEMP/exportar.plist"
+          -allowProvisioningUpdates
+          -authenticationKeyPath "$RUNNER_TEMP/clave.p8"
+          -authenticationKeyID "$ID_CLAVE"
+          -authenticationKeyIssuerID "$ID_EMISOR"
+
+      - name: Borrar la clave
+        if: always()
+        run: rm -f "$RUNNER_TEMP/clave.p8"

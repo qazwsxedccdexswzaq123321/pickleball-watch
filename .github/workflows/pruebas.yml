@@ -1,0 +1,35 @@
+name: Pruebas
+
+on:
+  push:
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reglas:
+    name: Reglas del juego
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path Core
+
+  reloj:
+    name: Compilar la app
+    needs: reglas # si fallan las reglas, no gasta minutos de Mac
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Compilar para el simulador
+        run: >
+          xcodebuild build
+          -project MarcadorPickle.xcodeproj
+          -scheme Reloj
+          -destination 'generic/platform=watchOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
