@@ -28,10 +28,10 @@ struct Fondo: View {
     var body: some View {
         ZStack {
             Color.noche
-            RadialGradient(colors: [arriba.opacity(0.75), .clear],
-                           center: .topTrailing, startRadius: 0, endRadius: 190)
-            RadialGradient(colors: [abajo.opacity(0.85), .clear],
-                           center: .bottomLeading, startRadius: 0, endRadius: 200)
+            RadialGradient(colors: [arriba, arriba.opacity(0.35), .clear],
+                           center: .topTrailing, startRadius: 0, endRadius: 210)
+            RadialGradient(colors: [abajo, abajo.opacity(0.4), .clear],
+                           center: .bottomLeading, startRadius: 0, endRadius: 210)
         }
         .opacity(pantallaAtenuada ? 0 : 1)
         .background(.black)
@@ -57,7 +57,7 @@ private struct Cristal<Forma: InsettableShape>: ViewModifier {
             // Con la muñeca bajada, solo el contorno: gasta menos batería.
             content.overlay { forma.strokeBorder((tinte ?? .white).opacity(0.5), lineWidth: 1) }
         } else if #available(watchOS 26.0, *) {
-            content.glassEffect(.regular.tint(tinte?.opacity(0.7)).interactive(), in: forma)
+            content.glassEffect(.regular.tint(tinte?.opacity(0.45)).interactive(), in: forma)
         } else {
             content
                 .background((tinte ?? .white).opacity(tinte == nil ? 0.14 : 0.65), in: forma)

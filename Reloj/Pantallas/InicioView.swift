@@ -44,7 +44,7 @@ struct InicioView: View {
             }
             .tint(.pelota)
             .containerBackground(for: .navigation) { Fondo() }
-            .navigationTitle("Pickleball")
+            .navigationTitle { Text("Pickleball").foregroundStyle(Color.pelota) }
         }
     }
 }

@@ -20,8 +20,9 @@ struct FinalView: View {
                     Task { await modelo.guardarYTerminar() }
                 }
                 .buttonStyle(BotonCristal(principal: true))
-                Button("Deshacer último punto") { modelo.deshacer() }
+                Button("Deshacer") { modelo.deshacer() }
                     .buttonStyle(BotonCristal())
+                    .accessibilityLabel("Deshacer el último punto")
             }
             .padding(.horizontal, 4)
         }
