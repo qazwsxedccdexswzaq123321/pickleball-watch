@@ -8,7 +8,7 @@
 | Precio | Gratis |
 | Idioma | Español (España) |
 | Privacidad | https://github.com/qazwsxedccdexswzaq123321/pickleball-watch/blob/main/PRIVACIDAD.md |
-| Soporte | https://github.com/qazwsxedccdexswzaq123321/pickleball-watch/issues |
+| Soporte | https://github.com/qazwsxedccdexswzaq123321/pickleball-watch/blob/main/SOPORTE.md |
 | Datos recogidos | Ninguno ("Data Not Collected") |
 | Capturas | Rama `capturas`, las cinco `grande-*.png` |
 
