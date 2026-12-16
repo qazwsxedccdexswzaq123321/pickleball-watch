@@ -11,16 +11,23 @@ struct FinalView: View {
             VStack(spacing: 8) {
                 Text(estado.ganador == .nosotros ? "¡Hemos ganado!" : "Han ganado ellos")
                     .font(.headline)
+                    .foregroundStyle((estado.ganador ?? .nosotros).colorDeTexto)
                 Text(estado.juegosTerminados.map(\.texto).joined(separator: "  "))
-                    .font(.title2.bold().monospacedDigit())
-                    .minimumScaleFactor(0.6)
+                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
+                    .minimumScaleFactor(0.4)
                     .lineLimit(1)
                 Button("Guardar partido") {
                     Task { await modelo.guardarYTerminar() }
                 }
-                .tint(.green)
+                .buttonStyle(BotonCristal(principal: true))
                 Button("Deshacer último punto") { modelo.deshacer() }
+                    .buttonStyle(BotonCristal())
             }
+            .padding(.horizontal, 4)
+        }
+        .background {
+            let color = (estado.ganador ?? .nosotros).color
+            Fondo(arriba: color, abajo: color)
         }
     }
 }

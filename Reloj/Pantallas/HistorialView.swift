@@ -11,7 +11,7 @@ struct HistorialView: View {
                 VStack(alignment: .leading) {
                     Text(estado.ganador == .nosotros ? "Victoria" : "Derrota")
                         .font(.headline)
-                        .foregroundStyle(estado.ganador == .nosotros ? .green : .orange)
+                        .foregroundStyle((estado.ganador ?? .nosotros).colorDeTexto)
                     Text(estado.juegosTerminados.map(\.texto).joined(separator: "  "))
                         .monospacedDigit()
                     Text(guardado.fecha, format: .dateTime.day().month().hour().minute())
@@ -28,6 +28,7 @@ struct HistorialView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .containerBackground(for: .navigation) { Fondo() }
         .navigationTitle("Historial")
     }
 }

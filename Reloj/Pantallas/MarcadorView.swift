@@ -18,6 +18,7 @@ struct MarcadorView: View {
         // Aprovecha la pantalla hasta abajo: cuanto más grande, más fácil acertar.
         .padding(.bottom, 8)
         .ignoresSafeArea(edges: .bottom)
+        .background { Fondo() }
         .sheet(isPresented: $muestraOpciones) { OpcionesView() }
     }
 
@@ -25,7 +26,8 @@ struct MarcadorView: View {
         HStack {
             Button { modelo.deshacer() } label: {
                 Image(systemName: "arrow.uturn.backward")
-                    .frame(width: 44, height: 36)
+                    .frame(width: 46, height: 34)
+                    .cristal(en: Capsule())
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("Deshacer la última jugada")
@@ -34,7 +36,7 @@ struct MarcadorView: View {
             if estado.tocaCambiarDeLado {
                 Text("Cambio de lado")
                     .font(.caption2.bold())
-                    .foregroundStyle(.yellow)
+                    .foregroundStyle(Color.pelota)
                     .multilineTextAlignment(.center)
             } else {
                 Text(estado.canto)
@@ -45,12 +47,14 @@ struct MarcadorView: View {
 
             Button { muestraOpciones = true } label: {
                 Image(systemName: "ellipsis")
-                    .frame(width: 44, height: 36)
+                    .frame(width: 46, height: 34)
+                    .cristal(en: Capsule())
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("Opciones del partido")
         }
         .buttonStyle(.plain)
+        .padding(.horizontal, 4)
     }
 }
 
@@ -59,10 +63,10 @@ private struct ZonaEquipo: View {
     let estado: Estado
 
     @Environment(Modelo.self) private var modelo
-    @Environment(\.isLuminanceReduced) private var pantallaAtenuada
+    @Environment(\.accessibilityReduceMotion) private var reduceMovimiento
 
     private var saca: Bool { estado.saca == equipo }
-    private var color: Color { equipo == .nosotros ? .green : .blue }
+    private let forma = RoundedRectangle(cornerRadius: 26, style: .continuous)
 
     private var detalleDeSaque: String {
         let numero = estado.configuracion.usaNumeroDeSaque ? "Saque \(estado.numeroDeSaque)" : "Saca"
@@ -98,8 +102,8 @@ private struct ZonaEquipo: View {
                     }
                     if saca {
                         Text(detalleDeSaque)
-                            .font(.caption2)
-                            .foregroundStyle(.yellow)
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Color.pelota)
                     }
                 }
                 .lineLimit(1)
@@ -109,17 +113,14 @@ private struct ZonaEquipo: View {
                     .font(.system(size: 60, weight: .bold, design: .rounded).monospacedDigit())
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
+                    .contentTransition(.numericText())
+                    .animation(reduceMovimiento ? nil : .snappy, value: estado.puntos[equipo])
             }
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(
-                color.opacity(pantallaAtenuada ? 0.15 : 0.5),
-                in: RoundedRectangle(cornerRadius: 22)
-            )
+            .cristal(equipo.color, en: forma)
             .overlay {
-                if saca {
-                    RoundedRectangle(cornerRadius: 22).strokeBorder(.yellow, lineWidth: 2)
-                }
+                if saca { forma.strokeBorder(Color.pelota, lineWidth: 2) }
             }
             .contentShape(Rectangle())
         }

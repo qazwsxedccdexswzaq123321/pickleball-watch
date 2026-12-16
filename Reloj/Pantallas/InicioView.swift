@@ -13,9 +13,10 @@ struct InicioView: View {
                     Task { await modelo.empezar() }
                 } label: {
                     Label("Empezar partido", systemImage: "play.fill")
-                        .font(.headline)
                 }
-                .listItemTint(.green)
+                .buttonStyle(BotonCristal(principal: true))
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
 
                 Section("Partido") {
                     Picker("Modalidad", selection: $modelo.configuracion.modalidad) {
@@ -41,6 +42,8 @@ struct InicioView: View {
                     NavigationLink("Historial") { HistorialView() }
                 }
             }
+            .tint(.pelota)
+            .containerBackground(for: .navigation) { Fondo() }
             .navigationTitle("Pickleball")
         }
     }
