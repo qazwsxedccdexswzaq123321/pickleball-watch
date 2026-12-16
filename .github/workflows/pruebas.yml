@@ -21,7 +21,7 @@ jobs:
   reloj:
     name: Compilar la app
     needs: reglas # si fallan las reglas, no gasta minutos de Mac
-    runs-on: xcode-27
+    runs-on: macos-26-intel # pasar a xcode-27 antes de abril de 2027; en diciembre de 2026 no había Macs libres
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
