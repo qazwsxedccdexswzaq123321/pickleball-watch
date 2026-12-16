@@ -4,6 +4,7 @@ name: Capturas
 on:
   push:
     branches: [main]
+    tags: ["v*"]
     paths: ["Reloj/**", "Scripts/**", ".github/workflows/capturas.yml"]
   workflow_dispatch:
 
