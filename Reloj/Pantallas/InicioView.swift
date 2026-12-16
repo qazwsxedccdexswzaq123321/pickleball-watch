@@ -12,7 +12,13 @@ struct InicioView: View {
                 Button {
                     Task { await modelo.empezar() }
                 } label: {
-                    Label("Empezar partido", systemImage: "play.fill")
+                    // Con Label, el icono se alinea con la primera línea y no con el centro.
+                    HStack(spacing: 8) {
+                        Image(systemName: "play.fill").accessibilityHidden(true)
+                        Text("Empezar partido")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
                 }
                 .buttonStyle(BotonCristal(principal: true))
                 .listRowBackground(Color.clear)
