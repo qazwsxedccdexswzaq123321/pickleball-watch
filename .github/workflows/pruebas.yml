@@ -2,6 +2,7 @@ name: Pruebas
 
 on:
   push:
+    branches: ["**"] # las etiquetas de versión ya se prueban al subirlas
     paths-ignore: ["**.md"]
   workflow_dispatch:
 
