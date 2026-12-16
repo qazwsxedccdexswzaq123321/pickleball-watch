@@ -40,6 +40,7 @@ struct InicioView: View {
                 Section {
                     Toggle("Cantar el marcador", isOn: $modelo.vozActiva)
                     NavigationLink("Historial") { HistorialView() }
+                    NavigationLink("Privacidad") { PrivacidadView() }
                 }
             }
             .tint(.pelota)
