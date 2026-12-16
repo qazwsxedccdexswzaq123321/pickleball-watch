@@ -21,4 +21,4 @@ Las copias de seguridad de tus dispositivos y la sincronización de Salud con iC
 
 ## Contacto
 
-Escribe en [Issues](https://github.com/qazwsxedccdexswzaq123321/pickleball-watch/issues). Es un espacio público: no incluyas datos personales.
+Escribe a [help@easyball.es](mailto:help@easyball.es). Si nos escribes, usaremos tu correo solo para responderte.

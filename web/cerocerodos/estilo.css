@@ -1,0 +1,24 @@
+:root { --pelota: #d6ff4d; --noche: #030a0f; --texto: #eef3f1; --suave: #a9b8b6; --linea: #ffffff1f; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: var(--texto); font: 1.0625rem/1.6 system-ui, sans-serif;
+  background: radial-gradient(70rem 34rem at 100% 0, #4047d680, transparent 70%),
+    radial-gradient(60rem 34rem at 0 100%, #08755470, transparent 70%), var(--noche);
+}
+main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+main { padding-top: 3rem; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); line-height: 1.15; margin: 0 0 .75rem; }
+h2 { font-size: 1.3rem; margin: 2.75rem 0 .75rem; }
+h3 { font-size: 1.0625rem; margin: 1.5rem 0 .25rem; }
+p { margin: 0 0 .75rem; }
+li { margin-bottom: .6rem; }
+ul { padding-left: 1.25rem; }
+a { color: var(--pelota); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--pelota); outline-offset: 3px; border-radius: 4px; }
+.marca { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; font-weight: 600; color: inherit; text-decoration: none; }
+.marca img { width: 44px; height: 44px; border-radius: 50%; }
+.cabecera { display: flex; align-items: center; gap: 2rem; }
+.cabecera .reloj { width: 168px; height: auto; border-radius: 40px; border: 1px solid var(--linea); flex: none; }
+.suave, footer { color: var(--suave); }
+footer { margin-top: 3.5rem; padding-top: 1.25rem; padding-bottom: 2.5rem; border-top: 1px solid var(--linea); font-size: .9375rem; }
+@media (max-width: 34rem) { .cabecera { flex-direction: column; align-items: flex-start; gap: 1.25rem; } }

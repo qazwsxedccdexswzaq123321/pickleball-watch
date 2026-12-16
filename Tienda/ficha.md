@@ -7,8 +7,8 @@
 | Categoría | Deportes |
 | Precio | Gratis |
 | Idioma | Español (España) |
-| Privacidad | https://github.com/qazwsxedccdexswzaq123321/pickleball-watch/blob/main/PRIVACIDAD.md |
-| Soporte | https://github.com/qazwsxedccdexswzaq123321/pickleball-watch/blob/main/SOPORTE.md |
+| Privacidad | https://easyball.es/cerocerodos/privacidad/ |
+| Soporte | https://easyball.es/cerocerodos/ |
 | Datos recogidos | Ninguno ("Data Not Collected") |
 | Capturas | Rama `capturas`, las cinco `grande-*.png` |
 
