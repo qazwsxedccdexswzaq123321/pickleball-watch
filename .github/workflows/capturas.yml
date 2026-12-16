@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   capturas:
-    runs-on: macos-26-intel # los Mac con chip Apple suelen tener más cola
+    runs-on: xcode-27
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
