@@ -1,7 +1,10 @@
 name: Subir a TestFlight
 
-# Solo se lanza a mano, desde la pestaña Actions de GitHub.
+# Se lanza al subir una etiqueta de versión (git tag v0.2.0 && git push origin v0.2.0)
+# o a mano, desde la pestaña Actions de GitHub.
 on:
+  push:
+    tags: ["v*"]
   workflow_dispatch:
 
 permissions:

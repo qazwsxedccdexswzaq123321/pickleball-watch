@@ -2,7 +2,7 @@
 
 Contador de puntos en español, solo para el reloj. Tocas el equipo que ha ganado la jugada y la app calcula el punto, el segundo saque o el cambio de saque.
 
-Estado: las pruebas de las reglas pasan y la primera versión (0.1.0) está subida a TestFlight. **Pendiente de probar en un reloj.**
+Estado: las pruebas de las reglas pasan y la app se prueba en un reloj de verdad con TestFlight.
 
 ## Cómo está organizado
 
@@ -43,7 +43,7 @@ No hace falta esta sesión para usar TestFlight.
 | `ASC_ISSUER_ID` | Identificador del emisor |
 | `ASC_KEY_P8` | Contenido completo del archivo `.p8` |
 
-4. En **Actions**, lanza **Subir a TestFlight** a mano.
+4. Sube una etiqueta de versión (`git tag v0.2.0` y `git push origin v0.2.0`) o, en **Actions**, lanza **Subir a TestFlight** a mano.
 
 No guardes el archivo `.p8` en esta carpeta.
 
